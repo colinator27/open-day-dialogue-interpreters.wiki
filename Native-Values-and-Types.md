@@ -1,3 +1,5 @@
+**This document applies to version 4 of the interpreter and file format.**
+
 ## Types
 |Name|C# Representation|Extra Information|
 |---|---|---|
@@ -8,6 +10,7 @@
 |Undefined|N/A|a value with no value, can only be converted to string|
 |Variable|N/A|a string reference to a variable (its name)|
 |RawIdentifier|N/A|raw text (only used in command arguments)|
+|Array|N/A|an array of values|
 
 ## Conversions
 Any conversions not listed here simply *do not exist*, so attempting them will fail.
