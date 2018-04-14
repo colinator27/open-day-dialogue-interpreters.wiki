@@ -1,16 +1,16 @@
 **This document applies to version 4 of the interpreter and file format.**
 
 ## Types
-|Name|C# Representation|Extra Information|
-|---|---|---|
-|Double|double|64-bit floating point number|
-|Int32|int|signed 32-bit integer|
-|String|string|zero-terminated in binary files, UTF-8|
-|Boolean|bool|one-byte in binary files, any non-zero value is true|
-|Undefined|N/A|a value with no value, can only be converted to string|
-|Variable|N/A|a string reference to a variable (its name)|
-|RawIdentifier|N/A|raw text (only used in command arguments)|
-|Array|N/A|an array of values|
+|Name|ID|C# Representation|Extra Information|
+|---|---|---|---|
+|Double|0|double|64-bit floating point number|
+|Int32|1|int|signed 32-bit integer|
+|String|2|string|zero-terminated in binary files, UTF-8|
+|Boolean|3|bool|one-byte in binary files, any non-zero value is true|
+|Undefined|4|N/A|a value with no value, can only be converted to string|
+|Variable|5|N/A|a string reference to a variable (its name)|
+|RawIdentifier|6|N/A|raw text (only used in command arguments)|
+|Array|7|N/A|an array of values|
 
 ## Conversions
 Any conversions not listed here simply *do not exist*, so attempting them will fail.
@@ -43,9 +43,9 @@ Any conversions not listed here simply *do not exist*, so attempting them will f
      * 1 if true, 0 if false
   * -> String
      * "true" if true, "false" if false
-* Variable
-  * -> *any type*
-     * Resolves by its name to another type, which can further be converted if necessary.
+* ~~Variable~~ (As of format 4, this should never be necessary. It will be unsupported.)
+  * -> ~~*any type*~~
+     * ~~Resolves by its name to another type, which can further be converted if necessary.~~
 * Undefined
   * -> String
      * "undefined"
