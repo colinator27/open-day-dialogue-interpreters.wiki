@@ -17,7 +17,7 @@ Any conversions not listed here simply *do not exist*, so attempting them will f
 
 * Double
   * -> Int32
-     * Truncates double to Int32.
+     * Rounds~~Truncates~~ double to Int32. *(as of format 4, it will round instead of truncating)*
   * -> String
      * Converts value to text form via the engine's/language's standard conversion. While there is no direct standard, it's recommended that this be something like C#'s Double `ToString` method.
   * -> Boolean
